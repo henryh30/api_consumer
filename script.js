@@ -3,7 +3,6 @@ const minecraftMobsUrl = "https://api.astroworldmc.com/api/v1/mobs";
 const bodyElement = document.querySelector("body");
 let minecraftItemData;
 let minecraftMobData;
-let hasPrintedMobData = false;
 
 async function FetchMineCraftItemData() {
   try {
