@@ -22,9 +22,30 @@
     </header>
     <main>
       <div>
-        <h1 class="categoryName"></h1>
-        <p class="guessCategory"></p>
-        <ul class="categoryItemList"></ul>
+        <form action="index.html" method="post">
+          <label for="targetType">Choose target type</label>
+          <select id="targetType" name="targetType">
+            <option value="item">Item</option>
+            <option value="mob">Mob</option>
+          </select>
+        </form>
+        <div>
+          <p>Display</p>
+          <button>Mobs</button>
+          <button>Items</button>
+          <button>All</button>
+        </div>
+      </div>
+      <div>
+        <article>
+          <div>
+            <h1 class="targetName"></h1>
+            <h2 class="targetCategory"></h2>
+            <ul class="targetItemList"></ul>
+            <p class="targetDescription"></p>
+            <button></button>
+          </div>
+        </article>
       </div>
     </main>
     <footer></footer>
