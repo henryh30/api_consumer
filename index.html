@@ -21,15 +21,17 @@
       </nav>
     </header>
     <main>
-      <div>
-        <form action="index.html" method="post">
-          <label for="targetType">Choose target type</label>
-          <select id="targetType" name="targetType">
-            <option value="item">Item</option>
-            <option value="mob">Mob</option>
-          </select>
-        </form>
-        <div>
+      <div class="contentSettings">
+        <div class="changeTargetType">
+          <form action="index.html" method="post">
+            <label for="targetType">Choose target type</label>
+            <select id="targetType" name="targetType">
+              <option value="item">Item</option>
+              <option value="mob">Mob</option>
+            </select>
+          </form>
+        </div>
+        <div class="displayFilter">
           <p>Display</p>
           <button>Mobs</button>
           <button>Items</button>
@@ -37,15 +39,22 @@
         </div>
       </div>
       <div>
-        <article>
-          <div>
-            <h1 class="targetName"></h1>
-            <h2 class="targetCategory"></h2>
-            <ul class="targetItemList"></ul>
-            <p class="targetDescription"></p>
-            <button></button>
-          </div>
-        </article>
+        <div class="guessPanel">
+          <article>
+            <div>
+              <h1 class="targetName"></h1>
+              <h2 class="targetCategory"></h2>
+              <ul class="targetItemList"></ul>
+              <p class="targetDescription"></p>
+              <button></button>
+            </div>
+          </article>
+        </div>
+        <div class="displayContainer">
+          <!-- Create label (p inside a div) on top of an item/mob card name (h2) and then create ul and add li in it where li is going to show either item drop or ingredients and lastly a p tag for description-->
+          <div class="displayItems"></div>
+          <div class="displayMobs"></div>
+        </div>
       </div>
     </main>
     <footer></footer>
