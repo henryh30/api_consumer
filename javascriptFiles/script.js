@@ -15,7 +15,7 @@ let type; // This variable will hold the value of the type the user chooses on t
 let dataLength;
 let minecraftItemData;
 let minecraftMobData;
-let guessData;
+let randomizedData;
 
 async function fetchMinecraftItemsData() {
   try {
@@ -28,7 +28,7 @@ async function fetchMinecraftItemsData() {
   console.log(minecraftItemData);
   getRandomData(minecraftItemData);
 
-  updateGuessingPageInfo("item", guessData);
+  updateGuessingPageInfo(category[0], randomizedData);
   //console.log(gameData.data[0].name);
   minecraftItemData.data.forEach((item) => {
     console.log(item);
@@ -109,7 +109,7 @@ fetchMinecraftItemsData();
 
 function getRandomData(arrayOfData) {
   dataLength = arrayOfData.data.length - 1;
-  guessData = arrayOfData.data[Math.floor(Math.random() * dataLength)];
+  randomizedData = arrayOfData.data[Math.floor(Math.random() * dataLength)];
   /* Debugging
   console.log(Math.floor(Math.random() * dataLength));
   console.log(arrayOfData[Math.floor(Math.random() * dataLength)]);
@@ -117,8 +117,8 @@ function getRandomData(arrayOfData) {
 }
 
 function updateGuessingPageInfo(type, targetData) {
-  targetName.textContent = guessData.name;
-  if (type === "mob") {
+  targetName.textContent = randomizedData.name;
+  if (type === category[1]) {
     targetCategory.textContent = "What mob is this?";
     targetDescription.textContent = targetData.behavior;
     targetData.drops.forEach((drop) => {
@@ -126,7 +126,7 @@ function updateGuessingPageInfo(type, targetData) {
       itemName.textContent = drop.item;
       targetItemList.append(itemName);
     });
-  } else if (type === "item") {
+  } else if (type === category[0]) {
     targetCategory.textContent = "What item is this";
     targetDescription.textContent = targetData.description;
     Object.values(targetData.craftingRecipe.ingredients).forEach(
