@@ -3,13 +3,60 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="cssFiles/style.css" />
+    <script src="javascriptFiles/script.js" defer></script>
     <title>My API consumer</title>
   </head>
 
   <body>
-    <main></main>
+    <header>
+      <nav>
+        <div>
+          <a href="#">Minecraft guesser</a>
+          <div>
+            <a href="">Items and mobs</a>
+            <a>About</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="contentSettings">
+        <div class="changeTargetType">
+          <form action="index.html" method="post">
+            <label for="targetType">Choose target type</label>
+            <select id="targetType" name="targetType">
+              <option value="item">Item</option>
+              <option value="mob">Mob</option>
+            </select>
+          </form>
+        </div>
+        <div class="displayFilter">
+          <p>Display</p>
+          <button>Mobs</button>
+          <button>Items</button>
+          <button>All</button>
+        </div>
+      </div>
+      <div>
+        <div class="guessPanel">
+          <article>
+            <div>
+              <h1 class="targetName"></h1>
+              <h2 class="targetCategory"></h2>
+              <ul class="targetItemList"></ul>
+              <p class="targetDescription"></p>
+              <button></button>
+            </div>
+          </article>
+        </div>
+        <div class="displayContainer">
+          <!-- Create label (p inside a div) on top of an item/mob card name (h2) and then create ul and add li in it where li is going to show either item drop or ingredients and lastly a p tag for description-->
+          <div class="displayItems"></div>
+          <div class="displayMobs"></div>
+        </div>
+      </div>
+    </main>
     <footer></footer>
   </body>
 </html>
