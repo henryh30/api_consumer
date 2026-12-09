@@ -1,11 +1,53 @@
+:root {
+  --primaryColor: #60993e;
+  --secondaryColor: #866033;
+  --buttonColor: #424242;
+  --blockColor: #a5a5a5;
+  --blockBorderColor: #b6b6b6;
+
+  --filterButtonPaddingHorizontal: calc(16rem/16);
+  --filterButtonPaddingVertical: calc(8rem/16);
+
+  --h1Size: calc(64rem/16);
+  --h2Size: calc(48rem/16);
+  --paragraphSize: calc(32rem/16);
+  --labelListSize: calc(32rem/16);
+  --buttonInputSize: calc(24rem/16);
+
+  --cardLabelFontSize: calc(20rem/16);
+  --cardNameFontSize: calc(40rem/16);
+  --cardItemListFontSize: calc(24rem/16);
+  --cardDescriptionFontSize: calc(32rem/16);
+
+  --defaultPadding: calc(16rem/16);
+  --cardTagPaddingVertical: calc(16rem/16);
+  --cardTagPaddingHorizontal: calc(16rem/16);
+  --mainInfoPanelPaddingHorizontal: 3em;
+  --mainInfoPanelPaddingVertical: 1.5em;
+
+  --apiSettingFlexGap: calc(16rem/16);
+  --displayButtonsGap: calc(32rem/16);
+  --mainContentGap: calc(64rem/16);
+
+  --mainContentHorizontalMargin: calc(64rem/16);
+  --labelBottomMargin: calc(32rem/16);
+
+  --mainFont: "Pixelify sans";
+}
+
+/* Initial styling */
+
 *,
 *::after,
 *::before {
   box-sizing: border-box;
+  font-family: var(--mainFont), sans-serif;
 }
 
 body {
+  position: relative;
   margin: 0;
+  background-color: var(--secondaryColor);
 }
 
 img,
@@ -14,6 +56,168 @@ video {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
+  font-size: var(--buttonInputSize);
+  border: none;
+}
+
+h1 {
+  font-size: var(--h1Size);
+}
+
+h2 {
+  font-size: var(--h2Size);
+}
+
+p {
+  font-size: var(--paragraphSize);
+}
+
+label,
+li {
+  font-size: var(--labelListSize);
+}
+
+/* Styling of nav: Start */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--primaryColor);
+}
+
+.navContainer {
+  padding: var(--defaultPadding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navContainer a {
+  text-decoration: none;
+}
+
+.navContainer > button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.navContainer > button > img {
+  display: inline-block;
+  width: 50%;
+  height: 50%;
+}
+
+.desktopNav {
+  display: none;
+}
+
+/* Styling of header: End */
+
+/* Styling of settings: Start*/
+
+main {
+  margin: var(--mainContentHorizontalMargin) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--mainContentGap);
+}
+
+main button {
+  background-color: var(--buttonColor);
+  border-top: calc(4rem / 16) solid var(--blockBorderColor);
+  border-left: calc(4rem / 16) solid var(--blockBorderColor);
+  box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
+  padding: var(--filterButtonPaddingVertical)
+    var(--filterButtonPaddingHorizontal);
+}
+
+.contentSettings {
+  background-color: var(--blockColor);
+  display: flex;
+  flex-direction: column;
+  padding: var(--defaultPadding);
+  align-items: center;
+}
+
+.changeTargetType {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--apiSettingFlexGap);
+}
+
+.changeTargetType > form {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.changeTargetType label {
+  margin-bottom: var(--labelBottomMargin);
+}
+
+.displayFilter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.displayButtons {
+  display: flex;
+  gap: var(--displayButtonsGap);
+}
+
+.mainInfoPanel {
+  padding: var(--mainInfoPanelPaddingVertical)
+    var(--mainInfoPanelPaddingHorizontal);
+}
+
+.guessPanel {
+  background-color: var(--blockColor);
+  border-top: calc(4rem / 16) solid var(--blockBorderColor);
+  border-left: calc(4rem / 16) solid var(--blockBorderColor);
+  box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
+}
+
+.guessPanel > article {
+  padding: 0 calc(8rem / 16) calc(16rem / 16);
+}
+
+.displayItems,
+.displayMobs {
+  display: inline-flex;
+  flex-direction: column;
+  gap: calc(16rem / 16);
+  margin-bottom: calc(16rem / 16);
+}
+
+.displayItems span,
+.displayMobs span {
+  font-size: var(--cardLabelFontSize);
+}
+
+.displayItems h2,
+.displayMobs h2 {
+  font-size: var(--cardNameFontSize);
+}
+
+.displayItems li,
+.displayMobs li {
+  font-size: var(--cardItemListFontSize);
+}
+
+.displayItems p,
+.displayMobs p {
+  font-size: var(--cardDescriptionFontSize);
+}
+
+.displayItems > div,
+.displayMobs > div {
+  background-color: var(--blockColor);
+  border-top: calc(4rem / 16) solid var(--blockBorderColor);
+  border-left: calc(4rem / 16) solid var(--blockBorderColor);
+  box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
 }

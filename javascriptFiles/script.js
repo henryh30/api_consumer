@@ -29,6 +29,8 @@ async function fetchMinecraftItemsData() {
   getRandomData(minecraftItemData);
 
   updateGuessingPageInfo(category[0], randomizedData);
+  type = "item";
+  initiateAllItemAndMobsDisplay(minecraftItemData);
   //console.log(gameData.data[0].name);
   minecraftItemData.data.forEach((item) => {
     console.log(item);
@@ -50,7 +52,7 @@ function initiateAllItemAndMobsDisplay(dataArray) {
   dataArray.data.forEach((item) => {
     const card = document.createElement("div");
     const label = document.createElement("div");
-    const labelContent = document.createElement("p");
+    const labelContent = document.createElement("span");
 
     const cardName = document.createElement("h2");
     const cardItemList = document.createElement("ul");
@@ -101,6 +103,8 @@ async function fetchMinecraftMobsData() {
     console.log("Failed to fetch mobs data: " + error.status);
   }
 
+  type = "mob";
+  initiateAllItemAndMobsDisplay(minecraftMobData);
   console.log(minecraftMobData);
 }
 
