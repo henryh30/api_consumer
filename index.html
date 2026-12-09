@@ -3,6 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="cssFiles/style.css" />
     <script src="javascriptFiles/script.js" defer></script>
     <title>My API consumer</title>
@@ -11,9 +17,15 @@
   <body>
     <header>
       <nav>
-        <div>
+        <div class="navContainer">
           <a href="#">Minecraft guesser</a>
-          <div>
+          <button type="button" aria-label="hamburgerMenu">
+            <img
+              src="images/icons/hamburgerMenyIcon.svg"
+              alt="Hamburger menu"
+            />
+          </button>
+          <div class="desktopNav">
             <a href="">Items and mobs</a>
             <a>About</a>
           </div>
@@ -30,19 +42,24 @@
               <option value="mob">Mob</option>
             </select>
           </form>
+          <button class="gameButton" type="button" aria-label="Start game">
+            Start
+          </button>
         </div>
         <div class="displayFilter">
           <p>Display</p>
-          <button>Mobs</button>
-          <button>Items</button>
-          <button>All</button>
+          <div class="displayButtons">
+            <button>Mobs</button>
+            <button>Items</button>
+            <button>All</button>
+          </div>
         </div>
       </div>
-      <div>
+      <div class="mainInfoPanel">
         <div class="guessPanel">
           <article>
             <div>
-              <h1 class="targetName"></h1>
+              <h1 class="targetName unGuessed"></h1>
               <h2 class="targetCategory"></h2>
               <ul class="targetItemList"></ul>
               <p class="targetDescription"></p>
@@ -50,7 +67,7 @@
             </div>
           </article>
         </div>
-        <div class="displayContainer">
+        <div class="cardsContainer">
           <!-- Create label (p inside a div) on top of an item/mob card name (h2) and then create ul and add li in it where li is going to show either item drop or ingredients and lastly a p tag for description-->
           <div class="displayItems"></div>
           <div class="displayMobs"></div>
