@@ -146,6 +146,12 @@ main button {
     var(--filterButtonPaddingHorizontal);
 }
 
+button {
+  transition:
+    transform 0.2s,
+    color 0.1s;
+}
+
 .contentSettings {
   background-color: var(--blockColor);
   display: flex;
@@ -196,6 +202,7 @@ main button {
   border-left: var(--borderSize) solid var(--blockBorderColor);
   box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
   margin-bottom: var(--cardsGap);
+  animation: fadeIn 0.5s;
 }
 
 .guessPanel > article {
@@ -230,6 +237,18 @@ main button {
   font-size: var(--cardDescriptionFontSize);
 }
 
+.displayItems span,
+.displayMobs span,
+.displayItems h2,
+.displayMobs h2,
+.displayItems li,
+.displayMobs li,
+.displayItems p,
+.displayMobs p,
+.targetItemList > li {
+  animation: fadeIn 1s;
+}
+
 .displayItems > div,
 .displayMobs > div {
   background-color: var(--blockColor);
@@ -237,6 +256,8 @@ main button {
   border-left: var(--borderSize) solid var(--blockBorderColor);
   box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
   padding: var(--cardPaddingVertical) var(--cardPaddingHorizontal);
+  transition: transform 0.3s;
+  animation: fadeIn 0.3s;
 }
 
 .displayItems > div > div,
@@ -300,6 +321,29 @@ main button {
   .displayMobs {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fadeIn {
+    from {
+      opacity: 0%;
+    }
+    to {
+      opacity: 100%;
+    }
+  }
+  .displayItems > div:hover,
+  .displayMobs > div:hover {
+    transform: translateY(calc(-8rem / 16)) scale(1.1);
+  }
+
+  button:hover {
+    transform: scaleX(1.1);
+  }
+
+  button:active {
+    color: var(--blockBorderColor);
   }
 }
 
