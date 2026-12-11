@@ -125,6 +125,19 @@ header {
   display: none;
 }
 
+.dropDown {
+  background-color: var(--blockBorderColor);
+  border-top: 1px solid black;
+  border-bottom: 1px solid black;
+  padding: var(--defaultPadding);
+}
+
+.dropDown > div {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16rem / 16);
+}
+
 /* Styling of header: End */
 
 /* Styling of settings: Start*/
@@ -158,6 +171,9 @@ button {
   flex-direction: column;
   padding: var(--defaultPadding);
   align-items: center;
+  border-top: var(--borderSize) solid var(--blockBorderColor);
+  border-left: var(--borderSize) solid var(--blockBorderColor);
+  box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
 }
 
 .contentSettings > div {

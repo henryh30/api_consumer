@@ -5,6 +5,7 @@ const targetCategory = document.querySelector(".targetCategory");
 const targetItemList = document.querySelector(".targetItemList");
 const targetDescription = document.querySelector(".targetDescription");
 const bodyElement = document.querySelector("body");
+const dropDownMenu = document.querySelector(".navContainer button");
 const itemsContainer = document.querySelector(".displayItems");
 const mobsContainer = document.querySelector(".displayMobs");
 const startButton = document.querySelector(".gameButton");
@@ -278,4 +279,9 @@ gameButton.addEventListener("click", (event) => {
     type = document.querySelector("select").value;
     startGame(type);
   }
+});
+
+dropDownMenu.addEventListener("click", (event) => {
+  const dropDown = document.querySelector(".dropDown");
+  dropDown.classList.toggle("hidden");
 });
