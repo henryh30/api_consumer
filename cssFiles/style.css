@@ -1,9 +1,11 @@
 :root {
   --primaryColor: #60993e;
   --secondaryColor: #866033;
-  --buttonColor: #424242;
+  --buttonColor: #555555;
   --blockColor: #a5a5a5;
   --blockBorderColor: #b6b6b6;
+
+  --borderSize: calc(4rem/16);
 
   --filterButtonPaddingHorizontal: calc(16rem/16);
   --filterButtonPaddingVertical: calc(8rem/16);
@@ -23,8 +25,8 @@
   --cardDescriptionFontSize: calc(28rem/16);
 
   --defaultPadding: calc(16rem/16);
-  --cardTagPaddingVertical: calc(16rem/16);
-  --cardTagPaddingHorizontal: calc(16rem/16);
+  --cardPaddingVertical: calc(8rem/16);
+  --cardPaddingHorizontal: calc(16rem/16);
   --mainInfoPanelPaddingHorizontal: 3em;
   --mainInfoPanelPaddingVertical: 1.5em;
 
@@ -137,8 +139,8 @@ main {
 
 main button {
   background-color: var(--buttonColor);
-  border-top: calc(4rem / 16) solid var(--blockBorderColor);
-  border-left: calc(4rem / 16) solid var(--blockBorderColor);
+  border-top: var(--borderSize) solid var(--blockBorderColor);
+  border-left: var(--borderSize) solid var(--blockBorderColor);
   box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
   padding: var(--filterButtonPaddingVertical)
     var(--filterButtonPaddingHorizontal);
@@ -190,8 +192,8 @@ main button {
 
 .guessPanel {
   background-color: var(--blockColor);
-  border-top: calc(4rem / 16) solid var(--blockBorderColor);
-  border-left: calc(4rem / 16) solid var(--blockBorderColor);
+  border-top: var(--borderSize) solid var(--blockBorderColor);
+  border-left: var(--borderSize) solid var(--blockBorderColor);
   box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
   margin-bottom: var(--cardsGap);
 }
@@ -231,8 +233,19 @@ main button {
 .displayItems > div,
 .displayMobs > div {
   background-color: var(--blockColor);
-  border-top: calc(4rem / 16) solid var(--blockBorderColor);
-  border-left: calc(4rem / 16) solid var(--blockBorderColor);
+  border-top: var(--borderSize) solid var(--blockBorderColor);
+  border-left: var(--borderSize) solid var(--blockBorderColor);
+  box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
+  padding: var(--cardPaddingVertical) var(--cardPaddingHorizontal);
+}
+
+.displayItems > div > div,
+.displayMobs > div > div {
+  display: inline-block;
+  padding: calc(4rem / 16) calc(16rem / 16);
+  background-color: var(--buttonColor);
+  border-top: var(--borderSize) solid var(--blockBorderColor);
+  border-left: var(--borderSize) solid var(--blockBorderColor);
   box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
 }
 
@@ -289,3 +302,5 @@ main button {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Media queries: End*/
