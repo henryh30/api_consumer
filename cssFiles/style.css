@@ -338,6 +338,10 @@ button {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .dropDown {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
