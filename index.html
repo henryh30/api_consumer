@@ -49,14 +49,14 @@
         <div class="displayFilter">
           <p>Display</p>
           <div class="displayButtons">
-            <button>Mobs</button>
-            <button>Items</button>
-            <button>All</button>
+            <button type="button" aria-label="Mobs">Mobs</button>
+            <button type="button" aria-label="Items">Items</button>
+            <button type="button" aria-label="All">All</button>
           </div>
         </div>
       </div>
       <div class="mainInfoPanel">
-        <div class="guessPanel">
+        <div class="guessPanel hidden">
           <article>
             <div>
               <h1 class="targetName unGuessed"></h1>
@@ -68,9 +68,13 @@
           </article>
         </div>
         <div class="cardsContainer">
-          <!-- Create label (p inside a div) on top of an item/mob card name (h2) and then create ul and add li in it where li is going to show either item drop or ingredients and lastly a p tag for description-->
-          <div class="displayItems"></div>
-          <div class="displayMobs"></div>
+          <!-- Create label (span inside a div) on top of an item/mob card name (h2) and then create ul and add li in it where li is going to show either item drop or ingredients and lastly a p tag for description-->
+          <div class="displayItemsContainer">
+            <div class="displayItems"></div>
+          </div>
+          <div class="displayMobsContainer">
+            <div class="displayMobs"></div>
+          </div>
         </div>
       </div>
     </main>

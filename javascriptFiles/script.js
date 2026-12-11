@@ -1,5 +1,4 @@
-const minecraftItemUrl = "https://api.astroworldmc.com/api/v1/items";
-const minecraftMobsUrl = "https://api.astroworldmc.com/api/v1/mobs";
+const baseDataUrl = "https://api.astroworldmc.com/api/v1";
 
 const targetName = document.querySelector(".targetName");
 const targetCategory = document.querySelector(".targetCategory");
@@ -8,47 +7,40 @@ const targetDescription = document.querySelector(".targetDescription");
 const bodyElement = document.querySelector("body");
 const displayItemContainer = document.querySelector(".displayItems");
 const displayMobContainer = document.querySelector(".displayMobs");
+const gameStartButton = document.querySelector(".gameButton");
+const gameControlButton = document.querySelector(".guessPanel button");
+const gamePanel = document.querySelector(".guessPanel");
+const displayPanels = document.querySelectorAll(".cardsContainer > div > div");
+const displayCategoryButtons = document.querySelectorAll(
+  ".displayButtons > button",
+);
 
 let category = ["item", "mob"];
+let displayButtonsTextContents = ["Mobs", "Items", "All"];
 let type; // This variable will hold the value of the type the user chooses on the drop down selector
 
 let dataLength;
-let minecraftItemData;
-let minecraftMobData;
+let data;
 let randomizedData;
+let isRevealed = false;
 
-async function fetchMinecraftItemsData() {
-  try {
-    const apiData = await fetch(minecraftItemUrl);
-    minecraftItemData = await apiData.json();
-  } catch (error) {
-    console.log("Failed to fetch" + response.status);
-  }
+async function initiateDataToDisplay(type) {
+  await removeAllDisplayingItems();
+  type = type.slice(0, -1);
+  await fetchSelectedData(type);
+  loadAllDataOnDisplay(type, data);
+}
 
-  console.log(minecraftItemData);
-  getRandomData(minecraftItemData);
-
-  updateGuessingPageInfo(category[0], randomizedData);
-  type = "item";
-  initiateAllItemAndMobsDisplay(minecraftItemData);
-  //console.log(gameData.data[0].name);
-  minecraftItemData.data.forEach((item) => {
-    console.log(item);
+function displayVisible(name) {
+  console.log(name);
+  displayPanels.forEach((panel) => {
+    if (panel.classList.contains(`display${name}`)) {
+      panel.classList.remove("hidden");
+    }
   });
 }
-//This function is gonna run later compared to the one fetching mc mobs data since its called here and the
-// .then function to fetch mob data is called simultaneously as it is being defined
-/* fetch(minecraftMobsUrl)
-  .then((response) => response.json())
-  .then((resultData) => (minecraftMobData = resultData))
-  .then((data) => console.log(data))
-  .then(() => {
-    minecraftMobData.data.forEach((mob) => {
-      console.log(mob);
-    });
-  }); */
 
-function initiateAllItemAndMobsDisplay(dataArray) {
+function loadAllDataOnDisplay(type, dataArray) {
   dataArray.data.forEach((item) => {
     const card = document.createElement("div");
     const label = document.createElement("div");
@@ -59,15 +51,17 @@ function initiateAllItemAndMobsDisplay(dataArray) {
     const cardDescription = document.createElement("p");
 
     if (type === category[0]) {
-      Object.values(item.craftingRecipe.ingredients).forEach((ingredient) => {
-        const ingredientItem = document.createElement("li");
-        ingredientItem.textContent = ingredient;
-        cardItemList.append(ingredientItem);
-      });
+      if (item.craftingRecipe !== null) {
+        Object.values(item.craftingRecipe.ingredients).forEach((ingredient) => {
+          const ingredientItem = document.createElement("li");
+          ingredientItem.textContent = ingredient;
+          cardItemList.append(ingredientItem);
+        });
+      }
     } else {
       item.drops.forEach((itemDrop) => {
         const ingredientItem = document.createElement("li");
-        ingredientItem.textContent = itemDrop;
+        ingredientItem.textContent = itemDrop.item;
         cardItemList.append(ingredientItem);
       });
     }
@@ -95,21 +89,86 @@ function initiateAllItemAndMobsDisplay(dataArray) {
   });
 }
 
-async function fetchMinecraftMobsData() {
+function removeAllDisplayingItems() {
+  const remainingItems = document.querySelectorAll(".displayItems > div");
+  const remainingMobs = document.querySelectorAll(".displayMobs > div");
+
+  remainingItems.forEach((item) => {
+    item.remove();
+  });
+  remainingMobs.forEach((item) => {
+    item.remove();
+  });
+}
+
+/*async function fetchMinecraftItemsData() {
   try {
-    const mobsData = await fetch(minecraftMobsUrl);
+    const apiData = await fetch(minecraftItemUrl);
+    minecraftItemData = await apiData.json();
+  } catch (error) {
+    console.log("Failed to fetch" + response.status);
+    }
+    
+    console.log(minecraftItemData);
+    type = "item";
+  initiateAllDataToDisplay(type, minecraftItemData);
+  //console.log(gameData.data[0].name);
+  minecraftItemData.data.forEach((item) => {
+    console.log(item);
+    });
+}
+//This function is gonna run later compared to the one fetching mc mobs data since its called here and the
+// .then function to fetch mob data is called simultaneously as it is being defined
+/* fetch(minecraftMobsUrl)
+.then((response) => response.json())
+.then((resultData) => (minecraftMobData = resultData))
+.then((data) => console.log(data))
+.then(() => {
+  minecraftMobData.data.forEach((mob) => {
+    console.log(mob);
+    });
+    }); 
+    
+    async function fetchMinecraftMobsData() {
+      try {
+        const mobsData = await fetch(minecraftMobsUrl);
     minecraftMobData = await mobsData.json();
   } catch (error) {
     console.log("Failed to fetch mobs data: " + error.status);
   }
 
   type = "mob";
-  initiateAllItemAndMobsDisplay(minecraftMobData);
+  initiateAllDataToDisplay(type, minecraftMobData);
   console.log(minecraftMobData);
+} */
+
+//fetchMinecraftMobsData();
+//fetchMinecraftItemsData();
+
+async function fetchSelectedData(type) {
+  try {
+    targetName.textContent = "Loading...";
+    const selectedData = await fetch(`${baseDataUrl}/${type}s`);
+    data = await selectedData.json();
+    console.log(data);
+  } catch (error) {
+    console.log(error.status);
+    targetName.textContent = "Failed to load, trying again in 3 seconds...";
+
+    //setInterval(fetchSelectedData, 3000);
+  }
 }
 
-fetchMinecraftMobsData();
-fetchMinecraftItemsData();
+async function startGame(type) {
+  console.log(gameControlButton);
+  removeAllDisplayingItems();
+  if (!gameControlButton.classList.contains("hidden")) {
+    gameControlButton.classList.add("hidden");
+  }
+  await fetchSelectedData(type);
+  getRandomData(data);
+  updateGuessingPageInfo(type, randomizedData);
+}
 
 function getRandomData(arrayOfData) {
   dataLength = arrayOfData.data.length - 1;
@@ -122,6 +181,11 @@ function getRandomData(arrayOfData) {
 
 function updateGuessingPageInfo(type, targetData) {
   targetName.textContent = randomizedData.name;
+  const currentItemList = document.querySelectorAll(".targetItemList li");
+  currentItemList.forEach((item) => {
+    item.remove();
+  });
+
   if (type === category[1]) {
     targetCategory.textContent = "What mob is this?";
     targetDescription.textContent = targetData.behavior;
@@ -133,12 +197,85 @@ function updateGuessingPageInfo(type, targetData) {
   } else if (type === category[0]) {
     targetCategory.textContent = "What item is this";
     targetDescription.textContent = targetData.description;
-    Object.values(targetData.craftingRecipe.ingredients).forEach(
-      (ingredientItem) => {
-        const itemName = document.createElement("li");
-        itemName.textContent = ingredientItem;
-        targetItemList.append(itemName);
-      },
-    );
+    if (targetData.craftingRecipe !== null) {
+      Object.values(targetData.craftingRecipe.ingredients).forEach(
+        (ingredientItem) => {
+          const itemName = document.createElement("li");
+          itemName.textContent = ingredientItem;
+          targetItemList.append(itemName);
+        },
+      );
+    }
   }
+  if (!targetName.classList.contains("unGuessed")) {
+    targetName.classList.add("unGuessed");
+  }
+  gameControlButton.classList.remove("hidden");
+  gameControlButton.textContent = "Reveal";
+  isRevealed = false;
 }
+
+function revealTargetName() {
+  targetName.classList.remove("unGuessed");
+  isRevealed = true;
+  gameControlButton.textContent = `New game`;
+}
+
+// Event listeners
+
+gameStartButton.addEventListener("click", (event) => {
+  const targetType = document.querySelector("select").value;
+  if (gamePanel.classList.contains("hidden")) {
+    gamePanel.classList.remove("hidden");
+  }
+  displayPanels.forEach((panel) => {
+    if (panel.classList.contains("hidden")) {
+      panel.classList.add("hidden");
+    }
+  });
+  startGame(targetType);
+});
+
+displayCategoryButtons.forEach((button) => {
+  let letters;
+  button.addEventListener("click", (event) => {
+    gamePanel.classList.add("hidden");
+    displayPanels.forEach((panel) => {
+      if (!panel.classList.contains("hidden")) {
+        panel.classList.add("hidden");
+      }
+      /*if (panel.classList.contains(`display${button.textContent}`)) {
+        
+      if (panel.classList.contains("hidden")) {
+          panel.classList.remove("hidden");
+        }
+        } else {
+          if (!panel.classList.contains("hidden")) {
+            panel.classList.add("hidden");
+          }
+      } */
+    });
+
+    if (button.textContent === displayButtonsTextContents[2]) {
+      category.forEach((category) => {
+        initiateDataToDisplay(`${category}s`);
+        letters = category.split("");
+        letters[0] = letters[0].toUpperCase();
+        category = letters.join("");
+        displayVisible(`${category}s`);
+      });
+    } else {
+      initiateDataToDisplay(`${button.textContent.toLowerCase()}`);
+      displayVisible(button.textContent);
+    }
+  });
+});
+
+gameControlButton.addEventListener("click", (event) => {
+  if (!isRevealed) {
+    revealTargetName();
+  } else {
+    type = document.querySelector("select").value;
+    startGame(type);
+  }
+});
