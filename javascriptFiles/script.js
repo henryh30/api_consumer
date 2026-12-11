@@ -5,10 +5,10 @@ const targetCategory = document.querySelector(".targetCategory");
 const targetItemList = document.querySelector(".targetItemList");
 const targetDescription = document.querySelector(".targetDescription");
 const bodyElement = document.querySelector("body");
-const displayItemContainer = document.querySelector(".displayItems");
-const displayMobContainer = document.querySelector(".displayMobs");
-const gameStartButton = document.querySelector(".gameButton");
-const gameControlButton = document.querySelector(".guessPanel button");
+const itemsContainer = document.querySelector(".displayItems");
+const mobsContainer = document.querySelector(".displayMobs");
+const startButton = document.querySelector(".gameButton");
+const gameButton = document.querySelector(".guessPanel button");
 const gamePanel = document.querySelector(".guessPanel");
 const displayPanels = document.querySelectorAll(".cardsContainer > div > div");
 const displayCategoryButtons = document.querySelectorAll(
@@ -16,7 +16,7 @@ const displayCategoryButtons = document.querySelectorAll(
 );
 
 let category = ["item", "mob"];
-let displayButtonsTextContents = ["Mobs", "Items", "All"];
+let displayButtonsContents = ["Mobs", "Items", "All"];
 let type; // This variable will hold the value of the type the user chooses on the drop down selector
 
 let dataLength;
@@ -82,9 +82,9 @@ function loadAllDataOnDisplay(type, dataArray) {
     card.append(cardItemList);
     card.append(cardDescription);
     if (type === category[0]) {
-      displayItemContainer.append(card);
+      itemsContainer.append(card);
     } else {
-      displayMobContainer.append(card);
+      mobsContainer.append(card);
     }
   });
 }
@@ -160,10 +160,10 @@ async function fetchSelectedData(type) {
 }
 
 async function startGame(type) {
-  console.log(gameControlButton);
+  console.log(gameButton);
   removeAllDisplayingItems();
-  if (!gameControlButton.classList.contains("hidden")) {
-    gameControlButton.classList.add("hidden");
+  if (!gameButton.classList.contains("hidden")) {
+    gameButton.classList.add("hidden");
   }
   await fetchSelectedData(type);
   getRandomData(data);
@@ -210,20 +210,20 @@ function updateGuessingPageInfo(type, targetData) {
   if (!targetName.classList.contains("unGuessed")) {
     targetName.classList.add("unGuessed");
   }
-  gameControlButton.classList.remove("hidden");
-  gameControlButton.textContent = "Reveal";
+  gameButton.classList.remove("hidden");
+  gameButton.textContent = "Reveal";
   isRevealed = false;
 }
 
 function revealTargetName() {
   targetName.classList.remove("unGuessed");
   isRevealed = true;
-  gameControlButton.textContent = `New game`;
+  gameButton.textContent = `New game`;
 }
 
 // Event listeners
 
-gameStartButton.addEventListener("click", (event) => {
+startButton.addEventListener("click", (event) => {
   const targetType = document.querySelector("select").value;
   if (gamePanel.classList.contains("hidden")) {
     gamePanel.classList.remove("hidden");
@@ -256,7 +256,7 @@ displayCategoryButtons.forEach((button) => {
       } */
     });
 
-    if (button.textContent === displayButtonsTextContents[2]) {
+    if (button.textContent === displayButtonsContents[2]) {
       category.forEach((category) => {
         initiateDataToDisplay(`${category}s`);
         letters = category.split("");
@@ -271,7 +271,7 @@ displayCategoryButtons.forEach((button) => {
   });
 });
 
-gameControlButton.addEventListener("click", (event) => {
+gameButton.addEventListener("click", (event) => {
   if (!isRevealed) {
     revealTargetName();
   } else {
