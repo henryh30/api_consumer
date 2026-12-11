@@ -14,10 +14,13 @@
   --labelListSize: calc(32rem/16);
   --buttonInputSize: calc(24rem/16);
 
+  --h1FontWeight: 600;
+  --h1LetterSpacing: 10%;
+
   --cardLabelFontSize: calc(20rem/16);
   --cardNameFontSize: calc(40rem/16);
   --cardItemListFontSize: calc(24rem/16);
-  --cardDescriptionFontSize: calc(32rem/16);
+  --cardDescriptionFontSize: calc(28rem/16);
 
   --defaultPadding: calc(16rem/16);
   --cardTagPaddingVertical: calc(16rem/16);
@@ -28,6 +31,8 @@
   --apiSettingFlexGap: calc(16rem/16);
   --displayButtonsGap: calc(32rem/16);
   --mainContentGap: calc(64rem/16);
+  --desktopRightSideLinksGap: calc(16rem/16);
+  --cardsGap: calc(16rem/16);
 
   --mainContentHorizontalMargin: calc(64rem/16);
   --labelBottomMargin: calc(32rem/16);
@@ -65,6 +70,8 @@ select {
 
 h1 {
   font-size: var(--h1Size);
+  font-weight: var(--h1FontWeight);
+  letter-spacing: var(--h1LetterSpacing);
 }
 
 h2 {
@@ -124,6 +131,7 @@ main {
   margin: var(--mainContentHorizontalMargin) 0;
   display: flex;
   flex-direction: column;
+  /* align-items: flex-start; */
   gap: var(--mainContentGap);
 }
 
@@ -142,6 +150,11 @@ main button {
   flex-direction: column;
   padding: var(--defaultPadding);
   align-items: center;
+}
+
+.contentSettings > div {
+  display: inline-flex;
+  flex-direction: column;
 }
 
 .changeTargetType {
@@ -180,6 +193,7 @@ main button {
   border-top: calc(4rem / 16) solid var(--blockBorderColor);
   border-left: calc(4rem / 16) solid var(--blockBorderColor);
   box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
+  margin-bottom: var(--cardsGap);
 }
 
 .guessPanel > article {
@@ -190,8 +204,8 @@ main button {
 .displayMobs {
   display: inline-flex;
   flex-direction: column;
-  gap: calc(16rem / 16);
-  margin-bottom: calc(16rem / 16);
+  gap: var(--cardsGap);
+  margin-bottom: var(--cardsGap);
 }
 
 .displayItems span,
@@ -220,4 +234,58 @@ main button {
   border-top: calc(4rem / 16) solid var(--blockBorderColor);
   border-left: calc(4rem / 16) solid var(--blockBorderColor);
   box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
+}
+
+/* Styling of main content: End */
+
+/* Javascript manipulated class: Start */
+
+.hidden {
+  display: none;
+}
+
+.unGuessed {
+  background-color: black;
+}
+
+/* Javascript manipulated class: End */
+
+/* Media queries: Start */
+
+@media (min-width: 1024px) {
+  :root {
+    --cardsGap: calc(24rem/16);
+  }
+
+  .navContainer > button {
+    display: none;
+  }
+
+  .desktopNav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--desktopRightSideLinksGap);
+  }
+
+  main {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0 calc(16rem / 16);
+  }
+
+  .contentSettings {
+    flex: 1;
+  }
+
+  .mainInfoPanel {
+    flex: 2;
+    padding-top: 0;
+  }
+
+  .displayItems,
+  .displayMobs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
