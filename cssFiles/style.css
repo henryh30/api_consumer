@@ -302,7 +302,7 @@ button {
 
 /* Media queries: Start */
 
-@media (min-width: 1024px) {
+@media (min-width: 1164px) {
   :root {
     --cardsGap: calc(24rem/16);
   }
