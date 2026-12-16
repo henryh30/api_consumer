@@ -188,7 +188,7 @@ function updateGuessingPageInfo(type, targetData) {
   });
 
   if (type === category[1]) {
-    targetCategory.textContent = "What mob is this?";
+    targetCategory.textContent = `What ${category[1]} is this?`;
     targetDescription.textContent = targetData.behavior;
     targetData.drops.forEach((drop) => {
       const itemName = document.createElement("li");
@@ -196,7 +196,7 @@ function updateGuessingPageInfo(type, targetData) {
       targetItemList.append(itemName);
     });
   } else if (type === category[0]) {
-    targetCategory.textContent = "What item is this";
+    targetCategory.textContent = `What ${category[0]} is this`;
     targetDescription.textContent = targetData.description;
     if (targetData.craftingRecipe !== null) {
       Object.values(targetData.craftingRecipe.ingredients).forEach(
