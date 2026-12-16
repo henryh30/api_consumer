@@ -1,11 +1,60 @@
+:root {
+  --primaryColor: #60993e;
+  --secondaryColor: #866033;
+  --buttonColor: #555555;
+  --blockColor: #a5a5a5;
+  --blockBorderColor: #b6b6b6;
+
+  --borderSize: calc(4rem/16);
+
+  --filterButtonPaddingHorizontal: calc(16rem/16);
+  --filterButtonPaddingVertical: calc(8rem/16);
+
+  --h1Size: calc(64rem/16);
+  --h2Size: calc(48rem/16);
+  --paragraphSize: calc(32rem/16);
+  --labelListSize: calc(32rem/16);
+  --buttonInputSize: calc(24rem/16);
+
+  --h1FontWeight: 600;
+  --h1LetterSpacing: 10%;
+
+  --cardLabelFontSize: calc(20rem/16);
+  --cardNameFontSize: calc(40rem/16);
+  --cardItemListFontSize: calc(24rem/16);
+  --cardDescriptionFontSize: calc(28rem/16);
+
+  --defaultPadding: calc(16rem/16);
+  --cardPaddingVertical: calc(8rem/16);
+  --cardPaddingHorizontal: calc(16rem/16);
+  --mainInfoPanelPaddingHorizontal: 3em;
+  --mainInfoPanelPaddingVertical: 1.5em;
+
+  --apiSettingFlexGap: calc(16rem/16);
+  --displayButtonsGap: calc(32rem/16);
+  --mainContentGap: calc(64rem/16);
+  --desktopRightSideLinksGap: calc(16rem/16);
+  --cardsGap: calc(16rem/16);
+
+  --mainContentHorizontalMargin: calc(64rem/16);
+  --labelBottomMargin: calc(32rem/16);
+
+  --mainFont: "Pixelify sans";
+}
+
+/* Initial styling */
+
 *,
 *::after,
 *::before {
   box-sizing: border-box;
+  font-family: var(--mainFont), sans-serif;
 }
 
 body {
+  position: relative;
   margin: 0;
+  background-color: var(--secondaryColor);
 }
 
 img,
@@ -14,6 +63,308 @@ video {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
+  font-size: var(--buttonInputSize);
+  border: none;
 }
+
+h1 {
+  font-size: var(--h1Size);
+  font-weight: var(--h1FontWeight);
+  letter-spacing: var(--h1LetterSpacing);
+}
+
+h2 {
+  font-size: var(--h2Size);
+}
+
+p {
+  font-size: var(--paragraphSize);
+}
+
+label,
+li {
+  font-size: var(--labelListSize);
+}
+
+/* Styling of nav: Start */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--primaryColor);
+}
+
+.navContainer {
+  padding: var(--defaultPadding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navContainer a {
+  text-decoration: none;
+}
+
+.navContainer > button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.navContainer > button > img {
+  display: inline-block;
+  width: 50%;
+  height: 50%;
+}
+
+.desktopNav {
+  display: none;
+}
+
+.dropDown {
+  background-color: var(--blockBorderColor);
+  border-top: 1px solid black;
+  border-bottom: 1px solid black;
+  padding: var(--defaultPadding);
+}
+
+.dropDown > div {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16rem / 16);
+}
+
+/* Styling of header: End */
+
+/* Styling of settings: Start*/
+
+main {
+  margin: var(--mainContentHorizontalMargin) 0;
+  display: flex;
+  flex-direction: column;
+  /* align-items: flex-start; */
+  gap: var(--mainContentGap);
+}
+
+main button {
+  background-color: var(--buttonColor);
+  border-top: var(--borderSize) solid var(--blockBorderColor);
+  border-left: var(--borderSize) solid var(--blockBorderColor);
+  box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
+  padding: var(--filterButtonPaddingVertical)
+    var(--filterButtonPaddingHorizontal);
+}
+
+button {
+  transition:
+    transform 0.2s,
+    color 0.1s;
+}
+
+.contentSettings {
+  background-color: var(--blockColor);
+  display: flex;
+  flex-direction: column;
+  padding: var(--defaultPadding);
+  align-items: center;
+  border-top: var(--borderSize) solid var(--blockBorderColor);
+  border-left: var(--borderSize) solid var(--blockBorderColor);
+  box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
+}
+
+.contentSettings > div {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.changeTargetType {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--apiSettingFlexGap);
+}
+
+.changeTargetType > form {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.changeTargetType label {
+  margin-bottom: var(--labelBottomMargin);
+}
+
+.displayFilter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.displayButtons {
+  display: flex;
+  gap: var(--displayButtonsGap);
+}
+
+.mainInfoPanel {
+  padding: var(--mainInfoPanelPaddingVertical)
+    var(--mainInfoPanelPaddingHorizontal);
+}
+
+.guessPanel {
+  background-color: var(--blockColor);
+  border-top: var(--borderSize) solid var(--blockBorderColor);
+  border-left: var(--borderSize) solid var(--blockBorderColor);
+  box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
+  margin-bottom: var(--cardsGap);
+  animation: fadeIn 0.5s;
+}
+
+.guessPanel > article {
+  padding: 0 calc(8rem / 16) calc(16rem / 16);
+}
+
+.displayItems,
+.displayMobs {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--cardsGap);
+  margin-bottom: var(--cardsGap);
+}
+
+.displayItems span,
+.displayMobs span {
+  font-size: var(--cardLabelFontSize);
+}
+
+.displayItems h2,
+.displayMobs h2 {
+  font-size: var(--cardNameFontSize);
+}
+
+.displayItems li,
+.displayMobs li {
+  font-size: var(--cardItemListFontSize);
+}
+
+.displayItems p,
+.displayMobs p {
+  font-size: var(--cardDescriptionFontSize);
+}
+
+.displayItems span,
+.displayMobs span,
+.displayItems h2,
+.displayMobs h2,
+.displayItems li,
+.displayMobs li,
+.displayItems p,
+.displayMobs p,
+.targetItemList > li {
+  animation: fadeIn 1s;
+}
+
+.displayItems > div,
+.displayMobs > div {
+  background-color: var(--blockColor);
+  border-top: var(--borderSize) solid var(--blockBorderColor);
+  border-left: var(--borderSize) solid var(--blockBorderColor);
+  box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
+  padding: var(--cardPaddingVertical) var(--cardPaddingHorizontal);
+  transition: transform 0.3s;
+  animation: fadeIn 0.3s;
+}
+
+.displayItems > div > div,
+.displayMobs > div > div {
+  display: inline-block;
+  padding: calc(4rem / 16) calc(16rem / 16);
+  background-color: var(--buttonColor);
+  border-top: var(--borderSize) solid var(--blockBorderColor);
+  border-left: var(--borderSize) solid var(--blockBorderColor);
+  box-shadow: calc(12rem / 16) calc(8rem / 16) calc(8rem / 16) black;
+}
+
+/* Styling of main content: End */
+
+/* Javascript manipulated class: Start */
+
+.hidden {
+  display: none;
+}
+
+.unGuessed {
+  background-color: black;
+}
+
+/* Javascript manipulated class: End */
+
+/* Media queries: Start */
+
+@media (min-width: 1164px) {
+  :root {
+    --cardsGap: calc(24rem/16);
+  }
+
+  .navContainer > button {
+    display: none;
+  }
+
+  .desktopNav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--desktopRightSideLinksGap);
+  }
+
+  main {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0 calc(16rem / 16);
+  }
+
+  .contentSettings {
+    flex: 1;
+  }
+
+  .mainInfoPanel {
+    flex: 2;
+    padding-top: 0;
+  }
+
+  .displayItems,
+  .displayMobs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dropDown {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fadeIn {
+    from {
+      opacity: 0%;
+    }
+    to {
+      opacity: 100%;
+    }
+  }
+  .displayItems > div:hover,
+  .displayMobs > div:hover {
+    transform: translateY(calc(-8rem / 16)) scale(1.1);
+  }
+
+  button:hover {
+    transform: scaleX(1.1);
+  }
+
+  button:active {
+    color: var(--blockBorderColor);
+  }
+}
+
+/* Media queries: End*/
